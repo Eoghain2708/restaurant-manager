@@ -8,7 +8,9 @@ public class Option2 {
     static Scanner s = new Scanner(System.in);
     public static void printRawProducts(ArrayList<Product> products) {
         for (Product p : products) {
+           System.out.println();
            System.out.println(p.toString());
+           System.out.println();
         }
     }
 
@@ -18,9 +20,12 @@ public class Option2 {
         int input = -1;
         boolean valid = false;
         do {
-            System.out.println("Choose a product to edit by its ID");
+            System.out.println("Choose a product to edit by its ID, or type '1000' to return to the menu.");
             try {
                 input = Integer.parseInt(s.nextLine());
+                if (input == 1000) {
+                	Main.renderMenu();
+                }
                 if (input >= 0 && input <= products.size()) {
                     valid = true;
                 }
@@ -46,22 +51,24 @@ public class Option2 {
     public static String doesUserWantToChangeNames(Product p) {
         String currentName = p.getName();
         System.out.println("Do you want to edit product's name? Y/N" + "\n" + p.getName());
+        System.out.println();
         System.out.println("Type 'back' to get back to the main menu");
-        boolean valid = false;
-        do {
-            String input = s.nextLine();
-            if (input.toLowerCase() == "y") {
-                valid = true;
-                return Option1.getProductName();
-            } else if (input.toLowerCase() == "n") {
-                valid = true;
-            } else if (input.toLowerCase() == "back") {
-                valid = true;
-                Main.renderMenu();
-            } else {
-                System.out.println("Invalid option. Please choose Y/N");
-            }
-        } while (valid != true);
+        System.out.println();
+        while (true) {
+        	String input = s.nextLine();
+        	if (input.equalsIgnoreCase("n")) {
+        		break;
+        	}
+        	if (input.equalsIgnoreCase("y")) {
+        		return Option1.getProductName();
+        	}
+        	
+        	if (input.equalsIgnoreCase("back")) {
+        		Main.renderMenu();
+        	} else {
+        		System.out.println("Please enter y/n or 'back'.");
+        	}
+        }
         return currentName;
     }
 
@@ -69,39 +76,42 @@ public class Option2 {
         double currentPrice = p.getPrice();
         System.out.println("Do you want to edit product's price? Y/N" + "\n" + p.getPrice());
         System.out.println("Type 'back' to get back to the main menu");
-        boolean valid = false;
-        do {
-            String input = s.nextLine();
-            if (input.toLowerCase() == "y") {
-                return Option1.getProductPrice();
-            } else if (input.toLowerCase() == "n") {
-                valid = true;
-            } else if (input.toLowerCase() == "back") {
-                Main.renderMenu();
-            } else {
-                System.out.println("Invalid option. Please choose Y/N");
-            }
-        } while (valid != true);
+        while (true) {
+        	String input = s.nextLine();
+        	if (input.equalsIgnoreCase("n")) {
+        		break;
+        	}
+        	if (input.equalsIgnoreCase("y")) {
+        		return Option1.getProductPrice();
+        	}
+        	if (input.equalsIgnoreCase("back")) {
+        		Main.renderMenu();
+        	} else {
+        		System.out.println("Please enter y/n or 'back'.");
+        	}
+        }
         return currentPrice;
     }
 
     public static String doesUserWantToChangeLocationOnMenu(Product p) {
         String currentLocationOnMenu = p.getLocationOnMenu();
-        System.out.println("Do you want to edit product's price? Y/N" + "\n" + p.getPrice());
+        System.out.println("Do you want to edit product's location on menu? Y/N" + "\n" + p.getLocationOnMenu());
         System.out.println("Type 'back' to get back to the main menu");
-        boolean valid = false;
-        do {
-            String input = s.nextLine();
-            if (input.toLowerCase() == "y") {
-                return Option1.getProductLocationOnMenu();
-            } else if (input.toLowerCase() == "n") {
-                valid = true;
-            } else if (input.toLowerCase() == "back") {
-                Main.renderMenu();
-            } else {
-                System.out.println("Invalid option. Please choose Y/N");
-            }
-        } while (valid != true);
+        while (true) {
+        	String input = s.nextLine();
+        	if (input.equalsIgnoreCase("n")) {
+        		break;
+        	}
+        	if (input.equalsIgnoreCase("y")) {
+        		return Option1.getProductLocationOnMenu();
+        	}
+        	if (input.equalsIgnoreCase("back")) {
+        		Main.renderMenu();
+        	}
+        	else {
+        		System.out.println("Please enter y/n or 'back'.");
+        	}
+        }
         return currentLocationOnMenu;
     }
 

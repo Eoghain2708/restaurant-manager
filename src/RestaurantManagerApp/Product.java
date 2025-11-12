@@ -1,7 +1,7 @@
 package RestaurantManagerApp;
 
 public class Product {
-    private final int MENU_SPACING = 20;
+    private final int MENU_SPACING = 30;
     private final String RIGHT_JUSTIFIED_PRICE = "%"+MENU_SPACING+".2f";
     private String name;
     private double price;
