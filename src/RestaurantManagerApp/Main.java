@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Scanner;
 
-
+//test
 public class Main {
     public static Scanner s = new Scanner(System.in);
     private static ArrayList<Product> products = new ArrayList<Product>();
