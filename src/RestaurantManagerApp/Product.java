@@ -1,7 +1,8 @@
 package RestaurantManagerApp;
 
 public class Product {
-    private final int MENU_SPACING = 30;
+    private final int MENU_SPACING = 25;
+    private final String LEFT_JUSTIFIED_NAME = "%-"+MENU_SPACING+"s";
     private final String RIGHT_JUSTIFIED_PRICE = "%"+MENU_SPACING+".2f";
     private String name;
     private double price;
@@ -15,8 +16,8 @@ public class Product {
         this.name = name;
         this.price = (price * 100) / 100;
         this.locationOnMenu = locationOnMenu;
-        id = count++;
-        this.id = id;
+        this.id = count++;
+        
     }
 
     public int getId() {
@@ -54,7 +55,7 @@ public class Product {
     }
 
     public void toMenuString() {
-        System.out.printf("%s" + RIGHT_JUSTIFIED_PRICE + "\n", name, price);
+        System.out.printf(LEFT_JUSTIFIED_NAME + RIGHT_JUSTIFIED_PRICE + "\n", name, price);
     }
 
 

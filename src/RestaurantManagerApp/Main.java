@@ -1,5 +1,6 @@
 package RestaurantManagerApp;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Scanner;
@@ -30,18 +31,15 @@ public class Main {
             System.out.println("5. See working menu.");
             System.out.println("6. See current reservations.");
             System.out.println("7. See current orders.");
-            System.out.println("8. Quit.");
+            System.out.println("8. Save current menu to file.");
+            System.out.println("9. Quit.");
             try {
                 input = Integer.parseInt(s.nextLine());
-                if (input > 0 && input <= 8) {
+                if (input > 0 && input <= 9) {
                     valid = true;
                 }
             } catch (Exception e) {
                 System.out.println("Please input a number.");
-            }
-
-            if (input == 8) {
-                break;
             }
         } while (valid != true);
 
@@ -119,7 +117,31 @@ public class Main {
 
             renderMenu();
         }
+        
+        
+        if (input == 8) {
+        	try {
+				Option8.getWritableData(products, Option8.createFile(Option8.getFileName()));
+			} catch (IOException e) {
+				System.out.println("Error creating file.");
+				e.printStackTrace();
+			}
+        	
+        	renderMenu();
+        }
+        
+        
+        
+        if (input == 9) {
+        	close();
+        }
 
+    }
+    
+    private static void close() {
+    	System.out.println("Closing...");
+    	s.close();
+    	System.exit(0);
     }
 
 
